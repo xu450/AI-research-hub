@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI普惠、人工智能治理与公共政策的科研资料库入口。">
+  <title>AI政策与科研信息中心 · AI Research Hub</title>
+  <style>
+:root {
+  color-scheme: light;
+  font: 100%/1.65 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #14253a;
+  background: #f3f6f9;
+  --primary: #18496c;
+  --muted: #405369;
+  --border: #d5dee7;
+}
+* { box-sizing: border-box; }
+body { margin: 0; border-top: 6px solid var(--primary); }
+main { max-width: 69rem; margin: auto; padding: clamp(1.25rem, 5vw, 4rem); }
+header { padding: 1rem 0 2rem; border-bottom: 1px solid var(--border); }
+.site-name { color: var(--primary); font-weight: 700; margin: 0; }
+h1 { font-size: clamp(1.9rem, 5vw, 3.25rem); line-height: 1.25; margin: .5rem 0 1rem; }
+h2 { font-size: 1.25rem; margin: 0; line-height: 1.4; }
+p { color: var(--muted); margin: .75rem 0 0; }
+.libraries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+article { background: white; border: 1px solid var(--border); border-radius: .5rem; padding: clamp(1.15rem, 3vw, 1.65rem); display: flex; flex-direction: column; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-top: auto; padding-top: 1rem; font-size: .9375rem; }
+a { color: var(--primary); text-underline-offset: .18em; }
+.visit { font-weight: 700; }
+.status { color: var(--muted); font-size: .875rem; }
+a:focus-visible { outline: 2px solid var(--primary); outline-offset: .2em; }
+@media (max-width: 42rem) { .libraries { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="site-name" lang="en">AI Research Hub</p>
+      <h1>AI政策与科研信息中心</h1>
+      <p>追踪 AI 资源普惠、人工智能治理与公共政策，查阅政策原文和历史资料。</p>
+    </header>
+    <section aria-label="科研资料库" class="libraries">
+      <article>
+        <h2>AI资源普惠政策观察平台</h2>
+        <p>汇集国内外 AI 资源公共供给政策、算力券、模型券、Token 券与高校实践。</p>
+        <footer><a class="visit" href="https://xu450.github.io/-ai-resource-observatory/">进入网站</a><a href="https://github.com/xu450/-ai-resource-observatory">GitHub 项目</a></footer>
+      </article>
+      <article>
+        <h2 lang="en">AI Governance Tracker</h2>
+        <p>追踪美国、加拿大和欧盟的人工智能政策法规，支持搜索、分类筛选和时间线浏览。</p>
+        <footer><a class="visit" href="https://xu450.github.io/ai-governance-tracker/">进入网站</a><a href="https://github.com/xu450/ai-governance-tracker">GitHub 项目</a></footer>
+      </article>
+      <article>
+        <h2 lang="en">TrendRadar</h2>
+        <p>通过新闻聚合和 RSS 监测 AI 普惠、公共治理、地方财政及产业政策。</p>
+        <footer><!-- radar --><span class="status">待验证发布</span><a href="https://github.com/xu450/TrendRadar">GitHub 项目</a></footer>
+      </article>
+      <article>
+        <h2 lang="en">AI Daily News</h2>
+        <p>按研究主题整理 AI 与公共政策动态，保留每日简报及原文链接。</p>
+        <footer><!-- daily --><span class="status">待验证发布</span><a href="https://github.com/xu450/ai-daily-news">GitHub 项目</a></footer>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
