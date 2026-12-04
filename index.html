@@ -44,6 +44,7 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: .2em; }
       <article>
         <h2>AI资源普惠政策观察平台</h2>
         <p>汇集国内外 AI 资源公共供给政策、算力券、模型券、Token 券与高校实践。</p>
+        <p class="status" id="observatory-update" hidden></p>
         <footer><a class="visit" href="https://xu450.github.io/-ai-resource-observatory/">进入网站</a><a href="https://github.com/xu450/-ai-resource-observatory">GitHub 项目</a></footer>
       </article>
       <article>
@@ -54,6 +55,7 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: .2em; }
       <article>
         <h2 lang="en">TrendRadar</h2>
         <p>通过新闻聚合和 RSS 监测 AI 普惠、公共治理、地方财政及产业政策。</p>
+        <p class="status" id="radar-update" hidden></p>
         <footer><a class="visit" href="https://xu450.github.io/TrendRadar/">进入网站</a><a href="https://github.com/xu450/TrendRadar">GitHub 项目</a><a href="https://github.com/sansan0/TrendRadar">原项目</a></footer>
       </article>
       <article>
@@ -64,22 +66,40 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: .2em; }
     </section>
   </main>
   <script>
-    async function showUpdate(id, url, readDate) {
-      try {
-        const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
-        if (!response.ok) return;
-        const date = new Date(await readDate(response));
-        if (Number.isNaN(date.getTime())) return;
-        const stamp = new Intl.DateTimeFormat("zh-CN", {
-          dateStyle: "medium", timeZone: "Asia/Shanghai"
-        }).format(date);
-        const element = document.getElementById(id);
-        element.textContent = "最近更新 " + stamp;
-        element.hidden = false;
-      } catch {
-        // The navigation stays available when an upstream status feed is unavailable.
-      }
+    async function fetchFresh(url) {
+      const response = await fetch(url, {
+        cache: "no-store", signal: AbortSignal.timeout(6000)
+      });
+      if (!response.ok) throw new Error("Status unavailable");
+      return response;
     }
+    async function showUpdate(id, url, readDate, label = "最近更新") {
+      const element = document.getElementById(id);
+      try {
+        const value = await readDate(await fetchFresh(url));
+        const date = new Date(value || NaN);
+        if (Number.isNaN(date.getTime())) throw new Error("Invalid date");
+        const stamp = new Intl.DateTimeFormat("zh-CN", {
+          dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Shanghai"
+        }).format(date);
+        element.textContent = label + " " + stamp;
+      } catch {
+        element.textContent = "更新时间暂不可用";
+      }
+      element.hidden = false;
+    }
+    showUpdate("observatory-update", "../-ai-resource-observatory/status.json",
+      async response => (await response.json()).last_database_update, "数据库更新");
+    showUpdate("radar-update", "../TrendRadar/", async response => {
+      const report = new DOMParser().parseFromString(await response.text(), "text/html");
+      for (const tooltip of report.querySelectorAll(".metric-tooltip")) {
+        if (!tooltip.querySelector(".tip-header")?.textContent.includes("报告生成时间")) continue;
+        const stamp = tooltip.querySelector(".tip-line-val")?.textContent.trim();
+        if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(stamp)) {
+          return stamp.replace(" ", "T") + ":00+08:00";
+        }
+      }
+    }, "报告生成");
     showUpdate("governance-update", "../ai-governance-tracker/data/meta.json",
       async response => (await response.json()).last_run);
     showUpdate("daily-update", "../ai-daily-news/rss.xml", async response => {
