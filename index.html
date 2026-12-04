@@ -48,20 +48,46 @@ a:focus-visible { outline: 2px solid var(--primary); outline-offset: .2em; }
       </article>
       <article>
         <h2 lang="en">AI Governance Tracker</h2>
-        <p>追踪美国、加拿大和欧盟的人工智能政策法规，支持搜索、分类筛选和时间线浏览。</p>
-        <footer><a class="visit" href="https://xu450.github.io/ai-governance-tracker/">进入网站</a><a href="https://github.com/xu450/ai-governance-tracker">GitHub 项目</a></footer>
+        <p>追踪美国、加拿大和欧盟的人工智能政策法规，支持搜索、分类筛选和时间线浏览。</p><p class="status" id="governance-update" hidden></p>
+        <footer><a class="visit" href="https://xu450.github.io/ai-governance-tracker/">进入网站</a><a href="https://github.com/xu450/ai-governance-tracker">GitHub 项目</a><a href="https://github.com/Sovereign-T-Code/ai-governance-tracker">原项目</a></footer>
       </article>
       <article>
         <h2 lang="en">TrendRadar</h2>
         <p>通过新闻聚合和 RSS 监测 AI 普惠、公共治理、地方财政及产业政策。</p>
-        <footer><!-- radar --><span class="status">待验证发布</span><a href="https://github.com/xu450/TrendRadar">GitHub 项目</a></footer>
+        <footer><a class="visit" href="https://xu450.github.io/TrendRadar/">进入网站</a><a href="https://github.com/xu450/TrendRadar">GitHub 项目</a><a href="https://github.com/sansan0/TrendRadar">原项目</a></footer>
       </article>
       <article>
         <h2 lang="en">AI Daily News</h2>
-        <p>按研究主题整理 AI 与公共政策动态，保留每日简报及原文链接。</p>
-        <footer><!-- daily --><span class="status">待验证发布</span><a href="https://github.com/xu450/ai-daily-news">GitHub 项目</a></footer>
+        <p>按研究主题整理 AI 与公共政策动态，保留每日简报及原文链接。</p><p class="status" id="daily-update" hidden></p>
+        <footer><a class="visit" href="https://xu450.github.io/ai-daily-news/">进入网站</a><a href="https://github.com/xu450/ai-daily-news">GitHub 项目</a><a href="https://github.com/tomboy40/ai-daily-news">原项目</a></footer>
       </article>
     </section>
   </main>
+  <script>
+    async function showUpdate(id, url, readDate) {
+      try {
+        const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
+        if (!response.ok) return;
+        const date = new Date(await readDate(response));
+        if (Number.isNaN(date.getTime())) return;
+        const stamp = new Intl.DateTimeFormat("zh-CN", {
+          dateStyle: "medium", timeZone: "Asia/Shanghai"
+        }).format(date);
+        const element = document.getElementById(id);
+        element.textContent = "最近更新 " + stamp;
+        element.hidden = false;
+      } catch {
+        // The navigation stays available when an upstream status feed is unavailable.
+      }
+    }
+    showUpdate("governance-update", "../ai-governance-tracker/data/meta.json",
+      async response => (await response.json()).last_run);
+    showUpdate("daily-update", "../ai-daily-news/rss.xml", async response => {
+      const rss = new DOMParser().parseFromString(await response.text(), "application/xml");
+      const issue = [...rss.querySelectorAll("item")].find(item =>
+        item.querySelector("link")?.textContent?.includes("-daily-report/"));
+      return issue?.querySelector("pubDate")?.textContent;
+    });
+  </script>
 </body>
 </html>
